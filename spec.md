@@ -1,0 +1,425 @@
+# Retail Lending Platform
+
+## Overview
+A peer-to-peer lending platform where retail investors pool funds to provide loans to borrowers at competitive rates. The platform supports multiple loan types, flexible disbursement methods, and integrated crypto staking for idle funds with real-time APY data from major exchanges. The platform includes specialized service provider profiles for repo and auctioneer services to handle defaulted loans. The platform requires secure email and password authentication for all users, with a separate admin authentication system for administrative access. All content is displayed in English.
+
+## Core Features
+
+### Authentication System
+- Secure email and password authentication required for all users before accessing any dashboard or functionality
+- Separate login pages for admin and non-admin users with distinct authentication flows
+- User registration system with email and password credentials using internal Motoko OrderedMap storage
+- Admin authentication verification that checks admin status before granting access to admin panel
+- Standard user login and registration access to respective dashboards
+- Pre-configured admin user: `ositaegeonu@gmail.com` with password `Homealone22@@` permanently registered as admin with guaranteed authentication
+- Robust admin initialization system that creates admin user during backend startup with secure password hashing
+- Admin login validation system that properly compares hashed passwords using identical hashing and comparison methods
+- Backend `loginAdmin` and `loginUser` functions with precise password hash matching for both regular and admin users
+- Frontend admin login correctly sends credentials to backend with proper error handling for authentication failures
+- Guaranteed admin authentication for `ositaegeonu@gmail.com` with consistent password hashing between storage and verification processes
+- Functional admin login endpoint with exact password hash verification matching storage methodology
+- Session management and user identity verification through email-based credentials with consistent password validation
+- Password security requirements and validation with uniform password hashing methodology across all authentication operations
+- Secure password hashing and storage in persistent Motoko state with consistent salt rounds and hashing methods for both storage and verification
+- Frontend admin login flow with proper backend response handling and meaningful error messages for credential mismatches
+- Automatic admin dashboard redirect upon successful authentication with full privilege verification and proper routing to AdminTab
+- Admin user persistence with permanent recognition of `ositaegeonu@gmail.com` credentials using consistent hashing validation
+- Synchronized backend authentication, password hashing, and verification logic with frontend login and registration flows
+- Data persistence verification ensuring no data loss or failed mapping during user registration and authentication
+- Seamless integration between frontend authentication forms and backend credential validation
+- Email uniqueness validation during registration to prevent duplicate accounts
+- Automatic role assignment system: `#user` role for standard users, `#admin` role for designated admin accounts
+- Direct credential validation with proper password hash comparison for all authentication flows
+- Frontend authentication pages using correct backend endpoints with proper error message display
+- Consistent password hashing function usage across registration, login, and admin initialization processes
+
+### User Management
+- Email and password-based user system with secure credential management in persistent Motoko state
+- User profiles for lenders, borrowers, repo services, and auctioneers requiring authentication
+- User verification system with admin approval process for authenticated users
+- Verification status tracking with admin-controlled approval workflow
+- Automatic dashboard redirect upon verification completion without manual refresh
+- Profile information including financial details and lending/borrowing history
+- Service provider profile types: repo and auctioneer with specialized capabilities
+- Admin role assignment system for authenticated users
+- Automatic admin verification and role assignment for designated admin users including `ositaegeonu@gmail.com`
+- Automatic `isVerified = true` status assignment for `ositaegeonu@gmail.com`
+- Automatic `#admin` role assignment in both user profiles and access control mapping for `ositaegeonu@gmail.com`
+- Default currency selection for user preferences (affects balance display and transaction forms) with expanded global currency support
+
+### Wallet Holdings and Balance Management
+- Comprehensive wallet holdings display showing all user assets and balances with real-time synchronization
+- Individual balance display for each supported currency with real-time value conversion
+- Deposit and withdrawal buttons for each supported currency directly from the wallet interface
+- Clear asset overview with current holdings and available balances
+- Integrated wallet management with quick access to financial operations
+- Automatic transaction ledger logging for all deposit and withdrawal actions to ensure wallet balance synchronization
+
+### Live Blockchain Deposit and Withdrawal System
+- Live blockchain integration for ICP and all supported cryptocurrencies (BTC, ETH, BNB, USDT, USDC) using public and relay nodes
+- Real-time on-chain deposit and withdrawal processing through direct blockchain connectivity
+- Unique blockchain deposit address generation for each authenticated user for each supported cryptocurrency
+- Display of user-specific deposit addresses for each cryptocurrency with live blockchain monitoring
+- Withdrawal functionality allowing users to enter custom withdrawal addresses for each blockchain with real-time validation
+- Blockchain-specific address validation and live transaction processing
+- Integration with public blockchain nodes and relay services for direct on-chain operations
+- Real-time transaction confirmation tracking and status updates
+- Live blockchain balance synchronization with wallet holdings
+
+### Custodia Services Integration
+- Full blockchain custody operations available under dedicated Custodia services section
+- Integration of blockchain operations with custody services including BitGo for secure on-chain management
+- Enhanced cryptocurrency custody options through BitGo.com, Fireblocks, Bitcoin Suisse, Bakkt, Gemini, and Trezor
+- User-selectable custody provider for each cryptocurrency transaction including ICP
+- Custody service management for secure deposit and withdrawal operations
+- Synchronization between custody operations and wallet balance management
+- Complete custody transaction tracking and audit trail integration with transaction ledger
+- Secure custody provider API integration for all supported cryptocurrencies
+
+### Admin Management
+- Secure admin authentication system with email and password verification using consistent password hash comparison methods
+- Admin dashboard with user search functionality
+- Admin ability to pre-approve users and assign admin roles
+- Pre-deployment configuration to assign admin role to `ositaegeonu@gmail.com` with permanent registration and consistent password hashing
+- Automatic verification and admin role assignment for designated admin users with guaranteed persistence
+- Automatic `isVerified = true` and `#admin` role assignment for `ositaegeonu@gmail.com` upon login with proper access control propagation
+- Full admin privilege enforcement across all dashboard features including payment gateway management
+- Admin visibility into all bidding activities and defaulted loan management
+- Successful admin login redirects directly to Admin Dashboard (AdminTab) with full administrative privileges
+- App usage statistics dashboard displaying:
+  - Total number of registered users
+  - New user registrations (daily and weekly counts)
+  - Total deposit amount across all currencies
+  - Total withdrawal amount across all currencies
+  - Number of users currently online
+- Real-time or periodic refresh of usage statistics in the admin dashboard
+- Comprehensive Payment Gateway Management interface with:
+  - Complete payment gateway settings dashboard displaying all available gateways (Stripe, PayPal, Adyen)
+  - Admin ability to view current configuration status for each gateway
+  - Add new payment gateway functionality with credential input forms
+  - Edit existing gateway credentials and settings with secure form interfaces
+  - Remove/disable individual payment gateways with confirmation dialogs
+  - Real-time operational status indicators (active/inactive) for each gateway with visual status badges
+  - Admin controls for enabling/disabling individual payment gateways with toggle switches
+  - Secure credential management with masked display of sensitive information (API keys, secrets)
+  - Gateway-specific configuration panels for Stripe, PayPal, and Adyen settings
+  - Real-time updates across the app when gateway settings are modified
+  - Gateway connection testing and validation tools within the admin interface
+  - Bulk gateway management operations for efficient administration
+  - Full payment gateway configuration management including API endpoints, webhook URLs, and security settings
+  - Gateway credential validation and connection testing with real-time status feedback
+  - Complete gateway lifecycle management from setup to deactivation
+
+### Loan Types and Configuration
+- Support for three loan types: Business, Mortgage, and Startup loans
+- Customizable loan parameters:
+  - Interest rates (percentage-based)
+  - Loan duration with enforced limits: minimum 24 hours, maximum 20 years
+  - Loan amount
+  - Repayment schedule
+- Private loan offers from borrowers to multiple individual lenders with recipient selection
+- Multi-recipient private loan offers with user search and recent contacts suggestions
+- Group loan offers from borrowers to multiple lenders
+- Enhanced reward system with loan-type-specific configurations:
+  - Business loans: three options: "assets," "interest only," or "both"
+  - Startup loans: three options: "assets," "interest only," or "both"
+  - Mortgage loans: restricted to "interest only" only
+- Automatic interest input disabling when "assets" is selected as the reward type for Business and Startup loans
+- Reward assets attachment to loan offers (shares, tokens, returns on primary asset)
+- Fully functional loan card interactions with proper click handling
+- Complete loan creation workflow with form validation and submission
+- Interactive loan offer actions with proper backend integration
+- Loan default status tracking and management
+
+### Defaulted Loan Management and Bidding
+- Defaulted mortgage and asset-backed loan identification and categorization
+- Bidding interface accessible to verified repo and auctioneer service providers
+- Real-time bidding system for defaulted loans with bid tracking
+- Bid history and status monitoring for each defaulted loan
+- Service provider access controls ensuring only repos and auctioneers can participate in bidding
+- Comprehensive bid logging and audit trail for admin and stakeholder visibility
+
+### Fund Pooling and Disbursement
+- Lenders can contribute funds to loan pools
+- Three disbursement methods:
+  - Full disbursement (immediate release of all funds)
+  - Staged disbursement (release funds in predetermined stages)
+  - Group voting-based disbursement (requires lender consensus)
+
+### Enhanced Messaging and Communication
+- Discussion threads for each individual loan proposal
+- Group voting system for disbursement decisions within loan discussions
+- Communication accessible to all authenticated users for each loan
+- Private messaging between users
+- Loan-specific group communication and voting interface
+
+### Financial Operations
+- Multi-currency support: Bank Transfers, BTC, ETH, BNB, USDT, USDC, ICP, USD, EUR, GBP, JPY, CAD, AUD, CHF, INR, CNY, ZAR
+- Live blockchain deposits and withdrawals for ICP and all supported cryptocurrencies with real-time processing
+- Native asset deposits for all supported currencies (fiat and crypto) including ICP with value display in user's selected default currency using live exchange rates
+- Deposit and withdrawal functionality for all supported currencies including ICP with automatic transaction ledger logging
+- Multiple payment gateway support for fiat transactions: Stripe, PayPal, and Adyen
+- Payment gateway selection interface for users during deposit and withdrawal operations
+- Live blockchain transactions routed through public and relay nodes for direct on-chain processing
+- Fiat transactions routed through selected payment gateway (Stripe, PayPal, or Adyen)
+- Enhanced cryptocurrency custody operations through BitGo.com, Fireblocks, Bitcoin Suisse, Bakkt, Gemini, and Trezor
+- User-selectable custody provider for each cryptocurrency transaction including ICP
+- Repayment tracking system with automated calculations
+- Payment history and status monitoring
+- Complete transaction ledger for all deposits, withdrawals, and transfers with custody provider and payment gateway information
+- Real-time cryptocurrency price display exclusively from CoinMarketCap API for all supported cryptocurrencies (BTC, ETH, BNB, USDT, USDC, ICP) with accurate, up-to-date pricing using API key authentication
+- Enhanced "Live Crypto Prices" section displaying all available cryptocurrencies with current prices from CoinMarketCap, auto-refresh functionality, and manual refresh capability for real-time updates
+- Live exchange rate integration for multi-currency value conversion including all supported fiat currencies using apilayer.com API
+- Fully functional Quick Actions buttons throughout the dashboard and tabs (deposit, withdraw, stake, create loan, etc.) with proper event handling and backend integration
+
+### Real-Time Crypto Staking Integration
+- HTTP outcalls to fetch live APY rates from Binance, Nexo.io, Blockchain.com, and Kraken
+- Display of available staking platforms with APY rates above 10%
+- In-app staking and unstaking functionality through direct API integration with Binance, Nexo.io, Blockchain.com, and Kraken
+- User ability to stake and unstake assets directly within the platform without external redirects
+- Complete staking workflow with both stake and unstaking operations
+- Staking tab showing current opportunities and user positions
+- Automatic yield tracking and distribution
+- Real-time staking position management and monitoring
+- Integrated staking interface with wallet holdings for seamless asset management
+
+### Notifications
+- Real-time notifications for:
+  - Loan approval/rejection
+  - Repayment due dates
+  - Group voting requests
+  - Disbursement events
+  - Staking yield updates
+  - Verification status changes
+  - Private loan offers received (including multi-recipient offers)
+  - Group loan offers received
+  - Loan default notifications
+  - New bidding opportunities for repo and auctioneer services
+  - Bid status updates and results
+  - Blockchain transaction confirmations
+  - Custody operation status updates
+
+### Demo Data Initialization
+- Pre-populated sample user profiles representing all user types:
+  - Multiple borrower profiles with varying credit histories and loan requirements
+  - Multiple lender profiles with different investment preferences and available capital
+  - Repo service provider profiles with specialized asset recovery capabilities
+  - Auctioneer service provider profiles with auction management expertise
+  - Additional admin profiles for testing administrative functions
+- Representative loan configurations across all loan types:
+  - Business loans with amounts ranging from $10,000 to $500,000 and interest rates between 5-15%
+  - Mortgage loans with amounts ranging from $100,000 to $2,000,000 and interest rates between 3-8%
+  - Startup loans with amounts ranging from $5,000 to $250,000 and interest rates between 8-20%
+- Historical transaction data across multiple currencies:
+  - Deposit transactions in various fiat currencies (USD, EUR, GBP, JPY, CAD, AUD, CHF, INR, CNY, ZAR)
+  - Cryptocurrency deposits and withdrawals (BTC, ETH, BNB, USDT, USDC, ICP)
+  - Loan repayment transactions with different payment methods
+  - Inter-user transfer records and payment gateway transactions
+- Pre-configured staking positions for multiple users:
+  - Active staking positions across different platforms (Binance, Nexo.io, Blockchain.com, Kraken)
+  - Realistic APY rates ranging from 4% to 25% based on asset type and platform
+  - Historical staking start times and accumulated yields
+  - Various staking durations and lock-up periods
+- Sample notification history:
+  - Loan approval and rejection notifications
+  - Repayment reminders and overdue notices
+  - Staking yield distribution notifications
+  - System maintenance and update announcements
+- Pre-populated messaging threads:
+  - Loan discussion threads between borrowers and lenders
+  - Private messages between users for loan negotiations
+  - Group voting discussions for disbursement decisions
+  - Customer support conversation histories
+- Realistic wallet holdings across all supported currencies:
+  - Diversified portfolio balances for each user type
+  - Associated blockchain deposit addresses for each cryptocurrency
+  - Realistic balance distributions reflecting user investment patterns
+  - Cross-currency holdings with appropriate exchange rate conversions
+- Admin dashboard statistics with representative data:
+  - Total registered users count (e.g., 1,247 users)
+  - Daily and weekly registration metrics
+  - Aggregate deposit and withdrawal amounts across all currencies
+  - Current online user sessions and activity metrics
+- Pre-configured payment gateway settings:
+  - Stripe integration with sample API keys and webhook configurations
+  - PayPal business account settings with sandbox credentials
+  - Adyen merchant account configuration with test environment setup
+  - Gateway status indicators and connection health monitoring data
+
+## Backend Data Storage
+- Persistent Motoko state using OrderedMap for comprehensive user data management
+- User profiles with secure email and password credential storage using standard password hashing
+- User identification and session management with email-based authentication stored in persistent Motoko state
+- Service provider profile types (repo and auctioneer) with specialized permissions stored in persistent Motoko state
+- Admin user configuration with pre-registered admin: `ositaegeonu@gmail.com` with password `Homealone22@@` automatically created during backend startup initialization using standard password hashing with guaranteed persistence
+- Guaranteed entry for `ositaegeonu@gmail.com` with `isVerified = true` status and `#admin` role assignment during system initialization with permanent admin status and consistent password hash storage
+- Robust admin initialization that creates admin user if not present, using standard password hashing for both storage and verification
+- User authentication status and email-based user identification storage in persistent Motoko state
+- Secure password hashing using standard password hashing with credential verification data stored in persistent state following best practices
+- Password hash comparison system for login validation using standard password hashing for both storage and verification processes
+- Data persistence verification ensuring no data loss or failed mapping during user operations
+- Email uniqueness constraints and validation to prevent duplicate registrations
+- Automatic role assignment data: `#user` for standard users, `#admin` for designated admin accounts
+- User default currency preferences with expanded global currency support (JPY, CAD, AUD, CHF, INR, CNY, ZAR) stored in persistent state
+- User wallet holdings and balance data for all supported currencies with real-time synchronization
+- User-specific cryptocurrency deposit addresses for each supported blockchain with live monitoring
+- Live blockchain transaction data and confirmation status for all cryptocurrencies
+- Withdrawal address records and transaction history for each blockchain with real-time validation
+- Custody provider preferences and transaction records for all supported services
+- Custodia services configuration and operation logs with full audit trail
+- Payment gateway preferences and transaction records for Stripe, PayPal, and Adyen
+- Payment gateway configuration data including:
+  - Gateway credentials and API keys for Stripe, PayPal, and Adyen
+  - Gateway operational status (active/inactive) for each provider
+  - Gateway-specific settings and configuration parameters
+  - Admin-controlled gateway enable/disable states
+  - Gateway connection status and health monitoring data
+  - Complete gateway configuration including API endpoints and webhook settings
+  - Gateway credential validation results and connection test logs
+- Enhanced verification status and admin approval tracking stored in persistent state
+- Admin role assignments and permissions with automatic verification for designated admins stored in persistent state
+- User contact history and interaction data for recipient suggestions
+- User session tracking and online status for real-time user count statistics
+- App usage statistics data including:
+  - Total user count
+  - Daily and weekly registration counts
+  - Aggregate deposit and withdrawal amounts across all currencies and payment gateways
+  - Current online user sessions
+- Loan applications and configurations with associated discussion threads
+- Loan duration validation rules: minimum 24 hours, maximum 20 years
+- Multi-recipient private loan offer data with recipient lists
+- Enhanced reward system configuration with loan-type-specific rules:
+  - Business loans: assets, interest only, or both
+  - Startup loans: assets, interest only, or both
+  - Mortgage loans: interest only restriction
+- Loan default status and categorization data
+- Private and group loan offers with reward asset attachments
+- Bidding records for defaulted loans with comprehensive audit trails
+- Bid history, status, and participant tracking for each defaulted loan
+- Fund pool compositions and contributions
+- Repayment schedules and transaction history
+- Complete transaction ledger for deposits, withdrawals, and transfers with custody provider and payment gateway tracking including ICP transactions with automatic logging for all wallet operations
+- Blockchain transaction monitoring data and confirmation tracking
+- Cryptocurrency custody preferences and provider selections (BitGo.com, Fireblocks, Bitcoin Suisse, Bakkt, Gemini, Trezor) including ICP custody
+- Per-loan message threads and voting records
+- Staking positions and yield calculations with direct platform integration
+- Staking and unstaking transaction records and history
+- Real-time APY data cache from Binance, Nexo.io, Blockchain.com, and Kraken
+- Cryptocurrency price data cache exclusively from CoinMarketCap API for all supported cryptocurrencies (BTC, ETH, BNB, USDT, USDC, ICP) with accurate, up-to-date pricing using API key authentication
+- Live exchange rate data cache from apilayer.com API for multi-currency conversion including all supported fiat currencies
+- Staking API credentials and transaction records for direct platform integration
+- Notification preferences and delivery status
+- Admin verification workflow data
+- Demo data storage including:
+  - Sample user profiles with complete profile information and authentication credentials
+  - Representative loan configurations with realistic parameters and status tracking
+  - Historical transaction records across all supported currencies and payment methods
+  - Pre-configured staking positions with platform associations and yield tracking
+  - Sample notification history and messaging thread data
+  - Realistic wallet holdings with associated blockchain addresses and balance tracking
+  - Admin dashboard statistics with representative usage metrics
+  - Pre-configured payment gateway settings with sample credentials and status data
+
+## Backend Operations
+- Backend startup initialization routine that automatically creates `ositaegeonu@gmail.com` admin user if not present using standard password hashing for both storage and verification
+- Startup admin user creation with email `ositaegeonu@gmail.com`, password `Homealone22@@` hashed using standard password hashing, `isVerified = true`, and `#admin` role assignment with persistence verification
+- Robust admin initialization system that ensures consistent password hashing using standard password hashing between storage and verification processes
+- Email and password authentication integration and user verification with persistent Motoko state queries using standard password hashing for password comparison
+- Secure credential storage and password hashing in persistent Motoko state using standard password hashing following best practices
+- Password validation system using standard password hashing for both storage and verification to ensure precise password matching for all users including admin accounts
+- User registration and identification with email and password authentication requirements stored in persistent Motoko state with data persistence verification
+- Email uniqueness validation during registration process to prevent duplicate account creation
+- Automatic role assignment logic: `#user` role for standard registrations, `#admin` role for designated admin accounts
+- Admin authentication verification and privilege enforcement based on email credentials stored in persistent Motoko state with guaranteed recognition of `ositaegeonu@gmail.com`
+- Functional admin login endpoint that correctly queries persistent state for admin credentials, performs precise password hash comparison using standard password hashing, and authenticates `ositaegeonu@gmail.com` with consistent password validation
+- Enhanced `loginAdmin` and `loginUser` functions with standard password hashing for both regular and admin users
+- Backend login functions with precise password hash matching using standard password hashing for storage and verification processes
+- Automatic admin role assignment logic that checks for `ositaegeonu@gmail.com` upon login and assigns `isVerified = true` and `#admin` role if not already assigned with proper access control system updates
+- Proper session token generation and admin dashboard access control for authenticated admins with credential validation and automatic redirect to AdminTab
+- Pre-registration of `ositaegeonu@gmail.com` as admin in persistent Motoko state using standard password hashing during app initialization with permanent status and persistence verification
+- Credential validation routing system that properly handles admin account authentication with consistent password verification and redirects with frontend validation success handling
+- Synchronized backend authentication, password hashing, and verification logic with frontend login and registration flows
+- Data persistence verification ensuring seamless user registration and authentication without data loss or failed mapping
+- Direct credential validation with proper password hash comparison for all authentication flows
+- Backend endpoint validation ensuring frontend authentication pages use correct API endpoints
+- Service provider profile management and verification for repo and auctioneer types
+- User wallet balance tracking and management for all supported currencies with automatic synchronization
+- Live blockchain integration for deposit address generation and transaction processing
+- Real-time blockchain monitoring and transaction confirmation tracking for all supported cryptocurrencies
+- Direct blockchain connectivity through public and relay nodes for on-chain operations
+- Withdrawal address validation and live blockchain transaction processing
+- Integration with custody services including BitGo for secure blockchain operations management
+- Custodia services API integration and transaction processing with full audit trail
+- Integration with multiple payment gateways (Stripe, PayPal, Adyen) for fiat transactions
+- Payment gateway selection processing and transaction routing
+- Payment gateway configuration management including:
+  - Secure storage and retrieval of gateway credentials and API keys
+  - Gateway operational status monitoring and updates
+  - Admin-controlled gateway enable/disable functionality
+  - Real-time gateway health checks and connection validation
+  - Gateway settings modification and configuration updates
+  - Secure credential masking for admin display
+  - Complete gateway lifecycle management and configuration validation
+  - Gateway API endpoint and webhook configuration management
+- Live blockchain transaction processing and confirmation monitoring
+- Enhanced user verification processing with admin approval workflow
+- Admin role assignment and management functions with automatic verification for designated admins including `ositaegeonu@gmail.com`
+- User search functionality for admin operations and recipient selection
+- User contact history tracking and recent contacts management for suggestion algorithms
+- Automatic verification and admin privilege assignment for designated admin users
+- User session management and online status tracking for real-time statistics
+- App usage statistics calculation and aggregation including:
+  - Total user count computation
+  - Daily and weekly registration tracking
+  - Aggregate deposit and withdrawal amount calculations across all currencies and payment gateways
+  - Real-time online user count monitoring
+- Statistics data refresh and caching for admin dashboard display
+- Loan matching and pool management with proper API endpoints and response handling
+- Loan duration validation enforcement: minimum 24 hours, maximum 20 years
+- Multi-recipient private loan offer processing and distribution
+- Enhanced reward system validation and constraint enforcement with loan-type-specific rules:
+  - Business loans: validate assets, interest only, or both options
+  - Startup loans: validate assets, interest only, or both options
+  - Mortgage loans: enforce interest only restriction and reject other reward types
+- Loan default detection and categorization processing
+- Bidding system management for defaulted loans with access control enforcement
+- Bid processing, validation, and tracking for repo and auctioneer participants
+- Comprehensive bid logging and audit trail maintenance for admin visibility
+- Private and group loan offer processing and management with functional backend integration
+- Reward asset attachment and distribution for loan offers
+- Per-loan discussion thread management and group voting
+- Interest and yield calculations
+- Repayment processing and tracking
+- Voting mechanism for group decisions within loan contexts
+- HTTP outcalls to BitGo.com, Fireblocks, Bitcoin Suisse, Bakkt, Gemini, and Trezor for custody operations including ICP
+- HTTP outcalls to Stripe, PayPal, and Adyen APIs for fiat payment processing
+- HTTP outcalls to Binance, Nexo.io, Blockchain.com, and Kraken for live APY data
+- Direct API integration with staking platforms for both staking and unstaking operations
+- Staking and unstaking transaction processing and validation
+- Exclusive HTTP outcalls to CoinMarketCap API using the "listings/latest" endpoint with "X-CMC_PRO_API_KEY" header authentication using API key "fdd5070e-8a8c-4175-b249-a6d32d8973b4" for all cryptocurrency prices for all supported cryptocurrencies (BTC, ETH, BNB, USDT, USDC, ICP) as the sole source for live crypto rates with proper JSON response parsing and error handling
+- HTTP outcalls to apilayer.com API for live fiat exchange rate data using API key "HmsqdUQow9O1IGMhQc41tJXLepckRESR" to support multi-currency value conversion including all supported fiat currencies
+- Real-time staking opportunity analysis and filtering (>10% APY)
+- Staking transaction processing and position management through platform APIs
+- Multi-currency transaction processing including all supported fiat currencies (EUR, GBP, JPY, CAD, AUD, CHF, INR, CNY, ZAR) and ICP with native asset handling
+- Enhanced cryptocurrency custody management through multiple provider integrations including ICP
+- Complete transaction ledger logging and audit trail maintenance with custody provider and payment gateway tracking and automatic wallet balance synchronization
+- Admin verification approval system with automatic admin user processing
+- Functional loan creation, modification, and offer processing with proper error handling
+- Complete loan lifecycle management with interactive UI support
+- Cryptocurrency price data management exclusively from CoinMarketCap API with auto-refresh and manual refresh capabilities for real-time updates using authenticated CoinMarketCap API requests
+- Quick Actions functionality implementation with proper backend endpoints for all dashboard and tab actions
+- Automatic transaction ledger entry creation for all deposit and withdrawal operations to maintain wallet balance consistency
+- Live blockchain node connectivity and transaction broadcasting for real-time on-chain operations
+- Real-time blockchain balance monitoring and synchronization with wallet holdings
+- Password security validation and secure credential management with persistent Motoko state integration using standard password hashing
+- Email-based user lookup and profile retrieval operations from persistent Motoko state with proper credential validation
+- Session persistence and authentication token management for email-based users with persistent Motoko state storage and consistent password verification using standard password hashing
+- Demo data initialization operations including:
+  - Automatic creation of sample user profiles with complete authentication credentials and profile information
+  - Generation of representative loan configurations with realistic parameters across all loan types
+  - Population of historical transaction data across multiple currencies and payment methods
+  - Creation of pre-configured staking positions with platform associations and yield calculations
+  - Generation of sample notification history and messaging thread data
+  - Population of realistic wallet holdings with associated blockchain addresses
+  - Initialization of admin dashboard statistics with representative usage metrics
+  - Configuration of sample payment gateway settings with appropriate credentials and status data
